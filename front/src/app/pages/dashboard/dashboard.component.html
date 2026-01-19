@@ -1,0 +1,86 @@
+<h2 class="titulo">Estatísticas do Banco de Sangue</h2>
+
+<div class="upload-box">
+  <input type="file" (change)="onFileSelected($event)" />
+  <button class="btn-primary" (click)="importarJson()">
+    <span class="material-icons">upload</span>
+    Importar JSON
+  </button>
+</div>
+
+<br>
+
+<div *ngIf="carregando" class="loading">
+  <span class="material-icons spin">hourglass_top</span>
+  Carregando dados...
+</div>
+
+<div *ngIf="!carregando" class="grid">
+
+  <div class="card">
+    <h3>
+      <span class="material-icons">map</span>
+      Quantidade por Estado
+    </h3>
+    <table>
+      <tr><th>Estado</th><th>Total</th></tr>
+      <tr *ngFor="let e of porEstado | keyvalue">
+        <td>{{ e.key }}</td>
+        <td>{{ e.value }}</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>
+      <span class="material-icons">monitor_weight</span>
+      IMC Médio por Faixa Etária
+    </h3>
+    <table>
+      <tr><th>Faixa</th><th>IMC</th></tr>
+      <tr *ngFor="let e of imcPorFaixa | keyvalue">
+        <td>{{ e.key }}</td>
+        <td>{{ e.value | number:'1.1-1' }}</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>
+      <span class="material-icons">favorite</span>
+      Percentual de Obesos
+    </h3>
+    <table>
+      <tr><th>Sexo</th><th>%</th></tr>
+      <tr *ngFor="let e of percentualObesos | keyvalue">
+        <td>{{ e.key }}</td>
+        <td>{{ e.value | number:'1.1-1' }}%</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>
+      <span class="material-icons">calendar_month</span>
+      Média de Idade por Tipo Sanguíneo
+    </h3>
+    <table>
+      <tr><th>Tipo</th><th>Média</th></tr>
+      <tr *ngFor="let e of mediaIdadePorTipoSanguineo | keyvalue">
+        <td>{{ e.key }}</td>
+        <td>{{ e.value | number:'1.1-1' }}</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="card full">
+    <h3>
+      <span class="material-icons">bloodtype</span>
+      Possíveis Doadores por Tipo Receptor
+    </h3>
+    <div class="chart-box">
+      <canvas #doadoresChart></canvas>
+    </div>
+  </div>
+
+</div>

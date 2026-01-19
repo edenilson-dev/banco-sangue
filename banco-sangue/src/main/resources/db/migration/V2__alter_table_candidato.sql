@@ -1,0 +1,12 @@
+ALTER TABLE candidato
+ADD cpf VARCHAR(20),
+ADD rg VARCHAR(20),
+ADD mae VARCHAR(100),
+ADD pai VARCHAR(100),
+ADD email VARCHAR(100),
+ADD cidade VARCHAR(100),
+ADD bairro VARCHAR(100),
+ADD endereco VARCHAR(200),
+ADD cep VARCHAR(20),
+ADD telefone VARCHAR(20),
+ADD data_nasc VARCHAR(20);

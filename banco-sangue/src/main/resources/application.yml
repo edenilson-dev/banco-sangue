@@ -1,0 +1,13 @@
+
+spring:
+  datasource:
+    url: ${CONNECTION_URL:jdbc:mysql://localhost:3306/banco_sangue}
+    username: ${USER_NAME:root}
+    password: ${PASSWORD:root}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  flyway:
+    enabled: true
+    baseline-on-migrate: true

@@ -1,0 +1,16 @@
+# Java
+target/
+*.log
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# Docker
+*.env
+
+# IDE
+.idea/
+.vscode/
+*.iml
